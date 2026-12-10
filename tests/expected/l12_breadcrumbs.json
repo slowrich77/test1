@@ -1,0 +1,41 @@
+{
+ "/breads/anadama-bread/": {
+  "text": "Home Breads",
+  "links": [
+   [
+    "Home",
+    "/"
+   ],
+   [
+    "Breads",
+    "/breads/"
+   ]
+  ]
+ },
+ "/blog/wild-yeast/": {
+  "text": "Home Blog",
+  "links": [
+   [
+    "Home",
+    "/"
+   ],
+   [
+    "Blog",
+    "/blog/"
+   ]
+  ]
+ },
+ "/locations/new-york/": {
+  "text": "Home Locations",
+  "links": [
+   [
+    "Home",
+    "/"
+   ],
+   [
+    "Locations",
+    "/locations/"
+   ]
+  ]
+ }
+}

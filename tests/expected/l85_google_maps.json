@@ -1,0 +1,9 @@
+{
+ "host": "maps.googleapis.com",
+ "key": [
+  "AIzaSyD31CT9P9KxvNUJOwDq2kcFEIG8ADgaFgw"
+ ],
+ "callback": [
+  "initMap"
+ ]
+}

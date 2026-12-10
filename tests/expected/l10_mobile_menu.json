@@ -1,0 +1,7 @@
+{
+ "toggle_label": true,
+ "scripts": [
+  "/static/js/jquery-1.12.4.min.js",
+  "/static/js/bootstrap.min.js"
+ ]
+}

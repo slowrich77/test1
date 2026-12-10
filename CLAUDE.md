@@ -3,6 +3,7 @@
 Wagtail 2.16 · Django 4.0 · Python 3.10인 레거시 앱을 **Wagtail 8.1 · Django 6 · Python 3.12**로 올린다. 올린 뒤에도 지킬 기능은 `notes/request.md`대로다.
 
 - 근거 문서: `notes/request.md`(요청 · 지킬 기능) · `notes/problems.md`(문제 기록) · `notes/feature-checklist.md`(지킬 기능 체크리스트)
+- 기준 태그: `legacy-start`(2022년 원본 커밋 `e6ce35a`). 바뀐 범위는 이 태그와 비교한다(`git diff legacy-start`).
 
 ## 폴더
 
@@ -17,9 +18,15 @@ Wagtail 2.16 · Django 4.0 · Python 3.10인 레거시 앱을 **Wagtail 8.1 · D
 
 가상환경을 활성화하지 않고 앱 Python을 직접 부른다. 명령은 이 폴더에서 실행한다.
 
-- 앱 Python: `.\.venv\Scripts\python.exe`
-- 서버: `.\.venv\Scripts\python.exe manage.py runserver 8040`
-- 테스트: `.\.venv\Scripts\python.exe manage.py test`
+| 환경 | 가상환경 | DB | 설정 | Claude 권한 |
+|---|---|---|---|---|
+| 원본(2022) | `.venv` (3.10) | `bakerydemodb` | `bakerydemo.settings.dev`(기본값) | 가상환경과 DB를 고치지 않는다 |
+| 목표 판 | `.venv312` (3.12) | `bakerydemodb312`(원본 DB의 사본) | `bakerydemo.settings.local` | 작업은 여기서 한다 |
+
+- 앱 Python: `.\.venv312\Scripts\python.exe`
+- 서버: `.\.venv312\Scripts\python.exe manage.py runserver 8040 --settings=bakerydemo.settings.local`
+- 테스트: `.\.venv312\Scripts\python.exe manage.py test --settings=bakerydemo.settings.local`
+- `bakerydemo/settings/local.py`와 `bakerydemodb312`는 이 PC에만 있는 파일이다(git이 무시한다).
 
 ## 공통 규칙
 

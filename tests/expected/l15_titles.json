@@ -1,0 +1,8 @@
+{
+ "/": "Wagtail demo bakery Home",
+ "/breads/": "Wagtail demo bakery Breads",
+ "/blog/": "Wagtail demo bakery Wagtail Bakeries Blog",
+ "/blog/tags/yeast/": "Wagtail demo bakery",
+ "/about/": "Wagtail demo bakery About",
+ "/locations/new-york/": "Wagtail demo bakery Hof"
+}

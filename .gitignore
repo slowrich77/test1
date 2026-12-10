@@ -12,7 +12,7 @@
 .~*
 common/CACHE
 bakerydemo/settings/local.py
-bakerydemodb
+bakerydemodb*
 __pycache__
 .vagrant/
 /.vagrant/

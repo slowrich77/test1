@@ -1,0 +1,17 @@
+{
+ "/api/v2/documents/": {
+  "status": 200,
+  "json": {
+   "meta": {
+    "total_count": 0
+   },
+   "items": []
+  }
+ },
+ "/api/v2/documents/1/": {
+  "status": 404,
+  "json": {
+   "message": "No Document matches the given query."
+  }
+ }
+}

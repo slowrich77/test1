@@ -1,0 +1,10 @@
+{
+ "mon Hof": "open",
+ "mon Reykjavik": "open",
+ "tue Hof": "closed",
+ "tue Reykjavik": "closed",
+ "thu Hof": "closed",
+ "thu Reykjavik": "closed",
+ "sat Hof": "closed",
+ "sat Reykjavik": "open"
+}

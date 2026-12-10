@@ -1,0 +1,10 @@
+{
+ "text": "Welcome to the Wagtail Bakery! A sample site designed to demonstrate the capabilities of the Wagtail Content Management System. Learn more about Wagtail",
+ "button": [
+  [
+   "Learn more about Wagtail",
+   "/about/"
+  ]
+ ],
+ "target_title": "Wagtail demo bakery About"
+}

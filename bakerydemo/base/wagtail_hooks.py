@@ -1,5 +1,5 @@
-from wagtail.contrib.modeladmin.options import (
-    ModelAdmin, ModelAdminGroup, modeladmin_register)
+from wagtail.snippets.models import register_snippet
+from wagtail.snippets.views.snippets import SnippetViewSet, SnippetViewSetGroup
 
 from bakerydemo.breads.models import Country, BreadIngredient, BreadType
 from bakerydemo.base.models import People, FooterText
@@ -21,31 +21,31 @@ font-awesome icon set is available to you. Options are at https://fontawesome.co
 '''
 
 
-class BreadIngredientAdmin(ModelAdmin):
+class BreadIngredientAdmin(SnippetViewSet):
     # These stub classes allow us to put various models into the custom "Wagtail Bakery" menu item
     # rather than under the default Snippets section.
     model = BreadIngredient
     search_fields = ('name', )
 
 
-class BreadTypeAdmin(ModelAdmin):
+class BreadTypeAdmin(SnippetViewSet):
     model = BreadType
     search_fields = ('title', )
 
 
-class BreadCountryAdmin(ModelAdmin):
+class BreadCountryAdmin(SnippetViewSet):
     model = Country
     search_fields = ('title', )
 
 
-class BreadModelAdminGroup(ModelAdminGroup):
+class BreadModelAdminGroup(SnippetViewSetGroup):
     menu_label = 'Bread Categories'
     menu_icon = 'fa-suitcase'  # change as required
     menu_order = 200  # will put in 3rd place (000 being 1st, 100 2nd)
     items = (BreadIngredientAdmin, BreadTypeAdmin, BreadCountryAdmin)
 
 
-class PeopleModelAdmin(ModelAdmin):
+class PeopleModelAdmin(SnippetViewSet):
     model = People
     menu_label = 'People'  # ditch this to use verbose_name_plural from model
     menu_icon = 'fa-users'  # change as required
@@ -54,12 +54,12 @@ class PeopleModelAdmin(ModelAdmin):
     search_fields = ('first_name', 'last_name', 'job_title')
 
 
-class FooterTextAdmin(ModelAdmin):
+class FooterTextAdmin(SnippetViewSet):
     model = FooterText
     search_fields = ('body',)
 
 
-class BakeryModelAdminGroup(ModelAdminGroup):
+class BakeryModelAdminGroup(SnippetViewSetGroup):
     menu_label = 'Bakery Misc'
     menu_icon = 'fa-cutlery'  # change as required
     menu_order = 300  # will put in 4th place (000 being 1st, 100 2nd)
@@ -68,5 +68,5 @@ class BakeryModelAdminGroup(ModelAdminGroup):
 
 # When using a ModelAdminGroup class to group several ModelAdmin classes together,
 # you only need to register the ModelAdminGroup class with Wagtail:
-modeladmin_register(BreadModelAdminGroup)
-modeladmin_register(BakeryModelAdminGroup)
+register_snippet(BreadModelAdminGroup)
+register_snippet(BakeryModelAdminGroup)

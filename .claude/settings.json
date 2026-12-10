@@ -1,0 +1,66 @@
+{
+  "language": "korean",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/block_expected.py\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Edit(/notes/**)",
+
+      "Bash(git status*)",
+      "PowerShell(git status*)",
+      "Bash(git diff*)",
+      "PowerShell(git diff*)",
+      "Bash(git log*)",
+      "PowerShell(git log*)",
+      "Bash(git show*)",
+      "PowerShell(git show*)"
+    ],
+    "ask": [
+      "Edit(/requirements/**)",
+      "Edit(/.claude/**)",
+
+      "Bash(pip install*)",
+      "PowerShell(pip install*)",
+      "Bash(python -m pip install*)",
+      "PowerShell(python -m pip install*)",
+      "Bash(py * -m pip install*)",
+      "PowerShell(py * -m pip install*)",
+      "Bash(uv pip install*)",
+      "PowerShell(uv pip install*)",
+
+      "Bash(python -m venv*)",
+      "PowerShell(python -m venv*)",
+      "Bash(py * -m venv*)",
+      "PowerShell(py * -m venv*)",
+      "Bash(uv venv*)",
+      "PowerShell(uv venv*)",
+      "Bash(virtualenv*)",
+      "PowerShell(virtualenv*)"
+    ],
+    "deny": [
+      "Edit(/tests/expected/**)",
+
+      "Bash(git commit*)",
+      "PowerShell(git commit*)",
+      "Bash(git tag*)",
+      "PowerShell(git tag*)",
+      "Bash(git push*)",
+      "PowerShell(git push*)",
+      "Bash(git reset --hard*)",
+      "PowerShell(git reset --hard*)",
+      "Bash(git clean*)",
+      "PowerShell(git clean*)"
+    ]
+  }
+}
